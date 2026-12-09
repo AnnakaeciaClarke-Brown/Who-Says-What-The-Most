@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keyword Message Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='message_finder.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='frog_icon.png') }}">
+    <script src="https://kit.fontawesome.com/dbaf1c71bc.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="top-actions">
+        <a href="/">
+            <button><i class="fas fa-home"></i></button>
+        </a>
+    </div>
+
+    <br>
+
+    <div class="container">
+        <div class="home-content">
+            <h1>Who says what the most...</h1>
+
+            <p>{{ outcomeCase }}</p>
+
+            <br>
+
+            <form id="set-files-form" action="/find-messages" method="post">
+                <div>
+                    <label for="keyword">What keyword would you like to search for in messages</label> <br>
+                    <!--accept attribute: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file -->
+                    <input id="keyword" type="text" name="keyword" value="{{ keyword }}" required> <br>
+                </div>
+
+                <br>
+
+                <input id="submit-button" type="submit" value="Search">
+            </form>
+
+            <br>
+
+            <h2>Searching messages for keyword: {{ keyword }}</h2>
+
+            {% for key, value in userDict.items() %}
+            <p>{{ key }}: {{ value }}</p>
+            {% endfor %}
+
+            {% if keyword and not userDict %}
+            <p>(No results)</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

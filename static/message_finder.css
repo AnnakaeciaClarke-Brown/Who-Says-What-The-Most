@@ -1,0 +1,219 @@
+body {
+    background-color: #0D1B2A;
+    color: #E0E1DD;
+    font-family: "Kanit";
+    font-size: 1.2rem;
+}
+
+@font-face {
+    font-family: "Kanit";
+    src: url(fonts/Kanit-Regular.ttf);
+}
+
+/* horizontal and vertically aligning: https://www.w3schools.com/css/css3_flexbox_container.asp */
+.container {
+    min-height: 97vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-content {
+    width: fit-content;
+    height: fit-content;
+    text-align: center;
+}
+
+input,
+button {
+    font-family: "Kanit";
+    color: #E0E1DD;
+    font-size: 1.2rem;
+}
+
+/* wrap: https://stackoverflow.com/questions/18229387/wrap-a-long-single-word-using-css */
+.block {
+    width: 65%;
+    max-width: 45rem;
+    background-color: #1B263B;
+    word-wrap: break-word;
+}
+
+.block,
+#retrieve-block,
+#delete-block,
+#delete-confirmation {
+    padding: 1.8rem;
+}
+
+.block,
+#difficulty-block,
+#top-actions button,
+#retrieve-block,
+#delete-block,
+#delete-confirmation {
+    border-color: #E0E1DD;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 10px;
+}
+
+/* https://www.w3schools.com/css/css_align.asp */
+#difficulty-block {
+    z-index: 1;
+    text-align: right;
+    width: fit-content;
+    position: sticky;
+    top: 8px;
+    background-color: #415A77;
+    float: inline-end;
+    padding: 0.6rem;
+}
+
+#retrieve-block,
+#delete-block,
+#delete-confirmation {
+    display: none;
+    width: fit-content;
+}
+
+#back-button,
+#csv-yes,
+#csv-no {
+    display: none;
+}
+
+#top-actions button {
+    background-color: #415A77;
+    z-index: 1;
+    width: fit-content;
+    position: sticky;
+    top: 8px;
+    border-style: outset;
+    padding: 0.6rem;
+    margin-right: 0.3rem;
+}
+
+#top-actions button:hover {
+    background-color: #364c67;
+}
+
+#top-actions button:focus {
+    border-style: inset;
+}
+
+#top-actions {
+    width: 100%;
+    display: inline-block;
+    position: sticky;
+    top: 8px;
+}
+
+#bottom-actions {
+    width: fit-content;
+    display: inline-block;
+}
+
+h1 {
+    margin: auto;
+}
+
+input[type=number] {
+    width: fit-content;
+}
+
+/* word overflow: https://developer.mozilla.org/en-US/docs/Web/CSS/text-overflow */
+input[type=file],
+input[type=text] {
+    text-overflow: ellipsis;
+}
+
+input[type=text] {
+    width: 50%;
+    max-width: 30rem;
+}
+
+input[type=file] {
+    width: 80%;
+    max-width: 30rem;
+}
+
+input[type=file]::file-selector-button {
+    margin-right: 0.8rem;
+    border-radius: 5px;
+    background-color: #E0E1DD;
+}
+
+/* used this for styling it: https://youtu.be/gkxBTGFbo8E?si=SAdIBvTA8gM_RPZ1 */
+input[type=number],
+input[type=file],
+input[type=text] {
+    height: 1.5rem;
+    background: transparent;
+    padding: 0.5rem;
+    border-color: #E0E1DD;
+    border-style: solid;
+    border-width: 0 0 3px 0;
+    outline-color: #415A77;
+}
+
+input[type=button],
+input[type=submit],
+button {
+    background-color: #778DA9;
+    border-color: #E0E1DD;
+    border-width: 3px;
+    border-radius: 5px;
+    padding: 0.3rem;
+}
+
+input[type=button]:hover,
+input[type=submit]:hover,
+button:hover,
+#action-button:hover {
+    transition: all ease-in-out 100ms;
+    cursor: pointer;
+}
+
+input[type=button]:hover,
+input[type=submit]:hover,
+button:hover {
+    background-color: #617590;
+}
+
+#retrieve-input,
+#delete-input {
+    width: 8ch;
+}
+
+input[type=button],
+input[type=submit],
+button:not(#top-actions button) {
+    margin: 0.7rem 0.25rem;
+}
+
+i:not(#top-actions i) {
+    margin: 1.5rem 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+#separation {
+    width: 100%;
+    margin: 4rem 0;
+    border-width: 0 0 3px 0;
+    border-style: dashed;
+    border-color: #E0E1DD;
+}
+
+button:disabled,
+input[type=button]:disabled,
+input[type=submit]:disabled {
+    background-color: gray;
+    border-color: #0D1B2A;
+    color: #0D1B2A;
+    cursor: not-allowed;
+}
